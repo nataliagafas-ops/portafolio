@@ -1,0 +1,192 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Natalia Gálvez | Arquitectura</title>
+    <style>
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+            background-color: #ffffff;
+            color: #333333;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            min-height: 100vh;
+            padding: 40px 20px;
+        }
+        .container {
+            max-width: 800px;
+            width: 100%;
+            text-align: center;
+        }
+        .domain-label {
+            font-size: 14px;
+            font-weight: 300;
+            color: #888888;
+            margin-bottom: 20px;
+            letter-spacing: 1px;
+        }
+        /* Estilos del Carrusel */
+        .carousel-container {
+            position: relative;
+            width: 100%;
+            max-width: 650px;
+            margin: 0 auto 30px auto;
+            overflow: hidden;
+        }
+        .carousel-slide {
+            display: none;
+            width: 100%;
+        }
+        .carousel-slide img {
+            width: 100%;
+            height: auto;
+            display: block;
+            object-fit: cover;
+        }
+        /* Botones de navegación del carrusel */
+        .prev, .next {
+            cursor: pointer;
+            position: absolute;
+            top: 50%;
+            transform: translateY(-50%);
+            width: auto;
+            padding: 16px;
+            color: white;
+            font-weight: bold;
+            font-size: 18px;
+            transition: 0.3s ease;
+            border-radius: 0 3px 3px 0;
+            user-select: none;
+            background-color: rgba(0,0,0,0.1);
+        }
+        .prev { left: 0; border-radius: 3px 0 0 3px; }
+        .next { right: 0; border-radius: 0 3px 3px 0; }
+        .prev:hover, .next:hover { background-color: rgba(0,0,0,0.5); }
+
+        /* Menú inferior */
+        .nav-links {
+            margin-top: 30px;
+            display: flex;
+            justify-content: center;
+            gap: 30px;
+        }
+        .nav-links a {
+            font-size: 15px;
+            font-weight: 300;
+            color: #333333;
+            text-decoration: none;
+            letter-spacing: 1px;
+            padding-bottom: 4px;
+            border-bottom: 1px solid transparent;
+            cursor: pointer;
+            transition: border-color 0.3s;
+        }
+        .nav-links a:hover {
+            border-bottom: 1px solid #333333;
+        }
+        /* Secciones desplegables ocultas */
+        .content-section {
+            display: none;
+            max-width: 650px;
+            margin: 30px auto 0 auto;
+            text-align: justify;
+            font-weight: 300;
+            font-size: 15px;
+            line-height: 1.6;
+            border-top: 1px solid #eeeeee;
+            padding-top: 20px;
+        }
+        .contact-info {
+            text-align: center;
+        }
+    </style>
+</head>
+<body>
+
+    <div class="container">
+        <div class="domain-label">ngalvez.mx</div>
+
+        <!-- El Carrusel de Fotos -->
+        <div class="carousel-container">
+            <!-- FOTO 1 (Tu maqueta actual) -->
+            <div class="carousel-slide">
+                <img src="https://images.unsplash.com/photo-1600585154340-be6161a56a0c?auto=format&fit=crop&w=1200&q=80" alt="Arquitectura 1">
+            </div>
+            <!-- FOTO 2 (Puedes cambiar los links por tus renders después) -->
+            <div class="carousel-slide">
+                <img src="https://images.unsplash.com/photo-1600607687939-ce8a6c25118c?auto=format&fit=crop&w=1200&q=80" alt="Arquitectura 2">
+            </div>
+            
+            <!-- Flechas para cambiar fotos -->
+            <a class="prev" onclick="plusSlides(-1)">&#10094;</a>
+            <a class="next" onclick="plusSlides(1)">&#10095;</a>
+        </div>
+
+        <!-- Menú de navegación inferior -->
+        <div class="nav-links">
+            <a onclick="toggleSection('contacto')">contacto</a>
+            <a onclick="toggleSection('sobre-mi')">sobre mi</a>
+        </div>
+
+        <!-- Sección Desplegable: Contacto -->
+        <div id="contacto" class="content-section contact-info">
+            <p>Email: contacto@ngalvez.mx</p>
+            <p>Oaxaca, México</p>
+        </div>
+
+        <!-- Sección Desplegable: Sobre Mí -->
+        <div id="sobre-mi" class="content-section">
+            <p>Natalia Gálvez es arquitecta originaria de la Ciudad de México. Durante los últimos diez años ha dirigido una práctica arquitectónica independiente centrada en proyectos a pequeña escala, residenciales y comerciales. Entre 2016 y 2023 se desempeñó como docente en la Universidad Iberoamericana. Actualmente radica en Puerto Escondido, en la costa de Oaxaca, donde desarrolla una investigación en torno a la producción inmobiliaria y el despojo territorial, proyecto respaldado por el Sistema Nacional de Creadores de Arte (2023). En 2022 participó en la Residencia para Artistas de Casa Wabi y desde 2020, colabora en COOPIA, un espacio de experimentación cooperativa enfocado en pedagogías y transformaciones territoriales. Obtuvo la beca de Jóvenes Creadores del FONCA en 2018, y posteriormente publicó el libro <em>Arquitectura Indisciplinada</em> (2021). Al inicio de su carrera, trabajó en el estudio de Frida Escobedo y fue asistente curatorial para la Trienal de Arquitectura de Lisboa en 2013. Es Maestra en Estudios Urbanos por la Universidad Nacional Autónoma de México (2015) y Arquitecta por la Universidad Iberoamericana (2011).</p>
+        </div>
+    </div>
+
+    <!-- Script para que funcione el Carrusel y los Menús -->
+    <script>
+        // Lógica del Carrusel
+        let slideIndex = 1;
+        showSlides(slideIndex);
+
+        function plusSlides(n) {
+            showSlides(slideIndex += n);
+        }
+
+        function showSlides(n) {
+            let i;
+            let slides = document.getElementsByClassName("carousel-slide");
+            if (n > slides.length) {slideIndex = 1}    
+            if (n < 1) {slideIndex = slides.length}
+            for (i = 0; i < slides.length; i++) {
+                slides[i].style.display = "none";  
+            }
+            slides[slideIndex-1].style.display = "block";  
+        }
+
+        // Lógica de los Menús Desplegables
+        function toggleSection(sectionId) {
+            let target = document.getElementById(sectionId);
+            let allSections = document.getElementsByClassName("content-section");
+            
+            // Si ya está abierto, lo cierra
+            if (target.style.display === "block") {
+                target.style.display = "none";
+            } else {
+                // Cierra los demás y abre el seleccionado
+                for (let i = 0; i < allSections.length; i++) {
+                    allSections[i].style.display = "none";
+                }
+                target.style.display = "block";
+                // Desplazar suavemente hacia abajo para ver el contenido
+                target.scrollIntoView({ behavior: 'smooth' });
+            }
+        }
+    </script>
+</body>
+</html>
