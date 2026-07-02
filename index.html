@@ -32,6 +32,12 @@
             color: #888888;
             margin-bottom: 25px;
             letter-spacing: 1px;
+            cursor: pointer;
+            user-select: none;
+            transition: color 0.3s;
+        }
+        .domain-label:hover {
+            color: #333333;
         }
         /* Estilos del Carrusel */
         .carousel-container {
@@ -96,12 +102,11 @@
         .content-section {
             display: none;
             max-width: 650px;
-            margin: 30px auto 0 auto;
+            margin: 0 auto;
             text-align: justify;
             font-weight: 300;
             font-size: 15px;
             line-height: 1.6;
-            border-top: 1px solid #eeeeee;
             padding-top: 20px;
         }
         .contact-info {
@@ -112,47 +117,55 @@
 <body>
 
     <div class="container">
-        <div class="domain-label">ngalvez.mx</div>
+        <!-- El texto de arriba funciona como botón de reset -->
+        <div class="domain-label" onclick="resetToHome()">ngalvez.mx</div>
 
-        <!-- El Carrusel de Fotos con tus archivos reales -->
-        <div class="carousel-container">
+        <!-- El Carrusel de Fotos (Se ocultará dinámicamente) -->
+        <div id="main-carousel" class="carousel-container">
             
-            <!-- Renders e Imágenes Principales -->
+            <!-- Renders Principales -->
             <div class="carousel-slide"><img src="ai-render-13808650.jpg" alt="Render"></div>
             <div class="carousel-slide"><img src="ai-render-16694074.jpg" alt="Render"></div>
-            <div class="carousel-slide"><img src="ai-render-16693133.jpg" alt="Render"></div>
+            <div class="carousel-slide"><img src="ai-render-16693913.jpg" alt="Render"></div>
             <div class="carousel-slide"><img src="ai-render-16694687.jpg" alt="Render"></div>
+            <div class="carousel-slide"><img src="ai-render-16694687%20(1).jpg" alt="Render"></div>
             <div class="carousel-slide"><img src="ai-render-16694595.jpg" alt="Render"></div>
             <div class="carousel-slide"><img src="ai-render-16694298.jpg" alt="Render"></div>
             <div class="carousel-slide"><img src="ai-render-16694239.jpg" alt="Render"></div>
             <div class="carousel-slide"><img src="ai-render-16694184.jpg" alt="Render"></div>
             
             <!-- Estudio Tlalpan -->
-            <div class="carousel-slide"><img src="20171021-Natalia Galvez_Estudio Tlalpan-DSC_3057 copy.jpg" alt="Estudio Tlalpan"></div>
-            <div class="carousel-slide"><img src="20171021-Natalia Galvez_Estudio Tlalpan-DSC_3168 copy.jpg" alt="Estudio Tlalpan"></div>
-            <div class="carousel-slide"><img src="20171021-Natalia Galvez_Estudio Tlalpan-DSC_3131 copy.jpg" alt="Estudio Tlalpan"></div>
-            <div class="carousel-slide"><img src="20171021-Natalia Galvez_Estudio Tlalpan-DSC_3110-HDR copy.jpg" alt="Estudio Tlalpan"></div>
-            <div class="carousel-slide"><img src="20171021-Natalia Galvez_Estudio Tlalpan-DSC_3004-HDR copy.jpg" alt="Estudio Tlalpan"></div>
-            <div class="carousel-slide"><img src="20171021-Natalia Galvez_Estudio Tlalpan-DSC_3110-HDR copy (1).jpg" alt="Estudio Tlalpan"></div>
+            <div class="carousel-slide"><img src="20171021-Natalia%20Galvez_Estudio%20Tlalpan-DSC_3057%20copy.jpg" alt="Estudio Tlalpan"></div>
+            <div class="carousel-slide"><img src="20171021-Natalia%20Galvez_Estudio%20Tlalpan-DSC_3168%20copy.jpg" alt="Estudio Tlalpan"></div>
+            <div class="carousel-slide"><img src="20171021-Natalia%20Galvez_Estudio%20Tlalpan-DSC_3131%20copy.jpg" alt="Estudio Tlalpan"></div>
+            <div class="carousel-slide"><img src="20171021-Natalia%20Galvez_Estudio%20Tlalpan-DSC_3110-HDR%20copy.jpg" alt="Estudio Tlalpan"></div>
+            <div class="carousel-slide"><img src="20171021-Natalia%20Galvez_Estudio%20Tlalpan-DSC_3004-HDR%20copy.jpg" alt="Estudio Tlalpan"></div>
+            <div class="carousel-slide"><img src="20171021-Natalia%20Galvez_Estudio%20Tlalpan-DSC_3110-HDR%20copy%20(1).jpg" alt="Estudio Tlalpan"></div>
             
-            <!-- El Sótano (2018) -->
-            <div class="carousel-slide"><img src="NATALIA GALVEZ_EL SOTANO_2018_0124.jpg" alt="El Sótano"></div>
-            <div class="carousel-slide"><img src="NATALIA GALVEZ_EL SOTANO_2018_0071.jpg" alt="El Sótano"></div>
-            <div class="carousel-slide"><img src="NATALIA GALVEZ_EL SOTANO_2018_0148.jpg" alt="El Sótano"></div>
-            <div class="carousel-slide"><img src="NATALIA GALVEZ_EL SOTANO_2018_0111.jpg" alt="El Sótano"></div>
-            <div class="carousel-slide"><img src="NATALIA GALVEZ_EL SOTANO_2018_0094.jpg" alt="El Sótano"></div>
+            <!-- El Sótano -->
+            <div class="carousel-slide"><img src="NATALIA%20GALVEZ_EL%20SOTANO_2018_0124.jpg" alt="El Sótano"></div>
+            <div class="carousel-slide"><img src="NATALIA%20GALVEZ_EL%20SOTANO_2018_0071.jpg" alt="El Sótano"></div>
+            <div class="carousel-slide"><img src="NATALIA%20GALVEZ_EL%20SOTANO_2018_0148.jpg" alt="El Sótano"></div>
+            <div class="carousel-slide"><img src="NATALIA%20GALVEZ_EL%20SOTANO_2018_0111.jpg" alt="El Sótano"></div>
+            <div class="carousel-slide"><img src="NATALIA%20GALVEZ_EL%20SOTANO_2018_0094.jpg" alt="El Sótano"></div>
             
             <!-- Departamento Juan Cano -->
-            <div class="carousel-slide"><img src="20180722-Natalia Galvez_Departamento Juan Cano-DSC_9091 copy.jpg" alt="Departamento Juan Cano"></div>
-            <div class="carousel-slide"><img src="20180722-Natalia Galvez_Departamento Juan Cano-DSC_9055 copy.jpg" alt="Departamento Juan Cano"></div>
+            <div class="carousel-slide"><img src="20180722-Natalia%20Galvez_Departamento%20Juan%20Cano-DSC_9091%20copy.jpg" alt="Departamento Juan Cano"></div>
+            <div class="carousel-slide"><img src="20180722-Natalia%20Galvez_Departamento%20Juan%20Cano-DSC_9055%20copy.jpg" alt="Departamento Juan Cano"></div>
             
-            <!-- Vistas e Interiores adicionales -->
-            <div class="carousel-slide"><img src="SV 1_4.jpg" alt="Vista"></div>
-            <div class="carousel-slide"><img src="SV 3_3.jpg" alt="Vista"></div>
-            <div class="carousel-slide"><img src="SV 4_3.jpg" alt="Vista"></div>
+            <!-- Otros e Interiores -->
+            <div class="carousel-slide"><img src="SV%201_4.jpg" alt="Vista"></div>
+            <div class="carousel-slide"><img src="SV%203_3.jpg" alt="Vista"></div>
+            <div class="carousel-slide"><img src="SV%204_3.jpg" alt="Vista"></div>
             <div class="carousel-slide"><img src="IMG_6516.JPEG" alt="Interior"></div>
             <div class="carousel-slide"><img src="IMG_6547.JPEG" alt="Interior"></div>
-            <div class="carousel-slide"><img src="IMG_2084 copy.jpg" alt="Imagen"></div>
+            <div class="carousel-slide"><img src="P1020766.JPG" alt="Imagen"></div>
+            <div class="carousel-slide"><img src="IMG_2084%20copy.jpg" alt="Imagen"></div>
+            <div class="carousel-slide"><img src="2019-05-02%2009.41.03%20copy%20copia.jpg" alt="Imagen"></div>
+            <div class="carousel-slide"><img src="2018-12-13%2011.09.13.jpg" alt="Imagen"></div>
+            <div class="carousel-slide"><img src="2018-09-08%2013.55.29.jpg" alt="Imagen"></div>
+            <div class="carousel-slide"><img src="2018-07-25%2018.01.45%20copy.jpg" alt="Imagen"></div>
+            <div class="carousel-slide"><img src="2018-08-07%2009.43.05.copy%20(1).jpg" alt="Imagen"></div>
             <div class="carousel-slide"><img src="3.jpg" alt="Imagen"></div>
             
             <!-- Portada de Libro -->
@@ -163,16 +176,15 @@
             <a class="next" onclick="plusSlides(1)">&#10095;</a>
         </div>
 
-        <!-- Menú inferior -->
-        <div class="nav-links">
+        <!-- Menú inferior (Se ocultará dinámicamente) -->
+        <div id="navigation-menu" class="nav-links">
             <a onclick="toggleSection('contacto')">contacto</a>
             <a onclick="toggleSection('sobre-mi')">sobre mi</a>
         </div>
 
         <!-- Sección: Contacto -->
         <div id="contacto" class="content-section contact-info">
-            <p>Email: contacto@ngalvez.mx</p>
-            <p>Oaxaca, México</p>
+            <p>nataliagafas@gmail.com</p>
         </div>
 
         <!-- Sección: Sobre Mí -->
@@ -194,7 +206,7 @@
             let i;
             let slides = document.getElementsByClassName("carousel-slide");
             if (n > slides.length) {slideIndex = 1}    
-            if (n < 1) {slidesIndex = slides.length}
+            if (n < 1) {slideIndex = slides.length}
             for (i = 0; i < slides.length; i++) {
                 slides[i].style.display = "none";  
             }
@@ -203,17 +215,38 @@
 
         function toggleSection(sectionId) {
             let target = document.getElementById(sectionId);
-            let allSections = document.getElementsByClassName("content-section");
+            let carousel = document.getElementById("main-carousel");
+            let menu = document.getElementById("navigation-menu");
             
-            if (target.style.display === "block") {
-                target.style.display = "none";
-            } else {
-                for (let i = 0; i < allSections.length; i++) {
-                    allSections[i].style.display = "none";
-                }
-                target.style.display = "block";
-                target.scrollIntoView({ behavior: 'smooth' });
+            // Oculta el carrusel y el menú inferior por completo
+            carousel.style.display = "none";
+            menu.style.display = "none";
+            
+            // Muestra la sección seleccionada
+            target.style.display = "block";
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        }
+
+        // Función para regresar al inicio (ngalvez.mx)
+        function resetToHome() {
+            let allSections = document.getElementsByClassName("content-section");
+            let carousel = document.getElementById("main-carousel");
+            let menu = document.getElementById("navigation-menu");
+            
+            // Oculta los bloques de texto
+            for (let i = 0; i < allSections.length; i++) {
+                allSections[i].style.display = "none";
             }
+            
+            // Vuelve a mostrar el carrusel y los links inferiores
+            carousel.style.display = "block";
+            menu.style.display = "flex";
+            
+            // Resetea el carrusel a la primera imagen
+            slideIndex = 1;
+            showSlides(slideIndex);
+            
+            window.scrollTo({ top: 0, behavior: 'smooth' });
         }
     </script>
 </body>
