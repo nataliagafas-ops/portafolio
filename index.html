@@ -72,6 +72,7 @@
             font-size: 24px;
             transition: 0.3s ease;
             user-select: none;
+            text-decoration: none;
         }
         .prev { left: 0; }
         .next { right: 0; }
@@ -117,13 +118,10 @@
 <body>
 
     <div class="container">
-        <!-- El texto de arriba funciona como botón de reset -->
         <div class="domain-label" onclick="resetToHome()">ngalvez.mx</div>
 
-        <!-- El Carrusel de Fotos (Se ocultará dinámicamente) -->
         <div id="main-carousel" class="carousel-container">
             
-            <!-- Renders Principales -->
             <div class="carousel-slide"><img src="ai-render-13808650.jpg" alt="Render"></div>
             <div class="carousel-slide"><img src="ai-render-16694074.jpg" alt="Render"></div>
             <div class="carousel-slide"><img src="ai-render-16693913.jpg" alt="Render"></div>
@@ -134,7 +132,6 @@
             <div class="carousel-slide"><img src="ai-render-16694239.jpg" alt="Render"></div>
             <div class="carousel-slide"><img src="ai-render-16694184.jpg" alt="Render"></div>
             
-            <!-- Estudio Tlalpan -->
             <div class="carousel-slide"><img src="20171021-Natalia%20Galvez_Estudio%20Tlalpan-DSC_3057%20copy.jpg" alt="Estudio Tlalpan"></div>
             <div class="carousel-slide"><img src="20171021-Natalia%20Galvez_Estudio%20Tlalpan-DSC_3168%20copy.jpg" alt="Estudio Tlalpan"></div>
             <div class="carousel-slide"><img src="20171021-Natalia%20Galvez_Estudio%20Tlalpan-DSC_3131%20copy.jpg" alt="Estudio Tlalpan"></div>
@@ -142,18 +139,15 @@
             <div class="carousel-slide"><img src="20171021-Natalia%20Galvez_Estudio%20Tlalpan-DSC_3004-HDR%20copy.jpg" alt="Estudio Tlalpan"></div>
             <div class="carousel-slide"><img src="20171021-Natalia%20Galvez_Estudio%20Tlalpan-DSC_3110-HDR%20copy%20(1).jpg" alt="Estudio Tlalpan"></div>
             
-            <!-- El Sótano -->
             <div class="carousel-slide"><img src="NATALIA%20GALVEZ_EL%20SOTANO_2018_0124.jpg" alt="El Sótano"></div>
             <div class="carousel-slide"><img src="NATALIA%20GALVEZ_EL%20SOTANO_2018_0071.jpg" alt="El Sótano"></div>
             <div class="carousel-slide"><img src="NATALIA%20GALVEZ_EL%20SOTANO_2018_0148.jpg" alt="El Sótano"></div>
             <div class="carousel-slide"><img src="NATALIA%20GALVEZ_EL%20SOTANO_2018_0111.jpg" alt="El Sótano"></div>
             <div class="carousel-slide"><img src="NATALIA%20GALVEZ_EL%20SOTANO_2018_0094.jpg" alt="El Sótano"></div>
             
-            <!-- Departamento Juan Cano -->
             <div class="carousel-slide"><img src="20180722-Natalia%20Galvez_Departamento%20Juan%20Cano-DSC_9091%20copy.jpg" alt="Departamento Juan Cano"></div>
             <div class="carousel-slide"><img src="20180722-Natalia%20Galvez_Departamento%20Juan%20Cano-DSC_9055%20copy.jpg" alt="Departamento Juan Cano"></div>
             
-            <!-- Otros e Interiores -->
             <div class="carousel-slide"><img src="SV%201_4.jpg" alt="Vista"></div>
             <div class="carousel-slide"><img src="SV%203_3.jpg" alt="Vista"></div>
             <div class="carousel-slide"><img src="SV%204_3.jpg" alt="Vista"></div>
@@ -167,33 +161,26 @@
             <div class="carousel-slide"><img src="2018-07-25%2018.01.45%20copy.jpg" alt="Imagen"></div>
             <div class="carousel-slide"><img src="2018-08-07%2009.43.05.copy%20(1).jpg" alt="Imagen"></div>
             <div class="carousel-slide"><img src="3.jpg" alt="Imagen"></div>
-            
-            <!-- Portada de Libro -->
             <div class="carousel-slide"><img src="arqind1.png" alt="Arquitectura Indisciplinada"></div>
             
-            <!-- Flechas de navegación -->
             <a class="prev" onclick="plusSlides(-1)">&#10094;</a>
             <a class="next" onclick="plusSlides(1)">&#10095;</a>
         </div>
 
-        <!-- Menú inferior (Se ocultará dinámicamente) -->
         <div id="navigation-menu" class="nav-links">
             <a onclick="toggleSection('contacto')">contacto</a>
             <a onclick="toggleSection('sobre-mi')">sobre mi</a>
         </div>
 
-        <!-- Sección: Contacto -->
         <div id="contacto" class="content-section contact-info">
             <p>nataliagafas@gmail.com</p>
         </div>
 
-        <!-- Sección: Sobre Mí -->
         <div id="sobre-mi" class="content-section">
             <p>Natalia Gálvez es arquitecta originaria de la Ciudad de México. Durante los últimos diez años ha dirigido una práctica arquitectónica independiente centrada en proyectos a pequeña escala, residenciales y comerciales. Entre 2016 y 2023 se desempeñó como docente en la Universidad Iberoamericana. Actualmente radica en Puerto Escondido, en la costa de Oaxaca, donde desarrolla una investigación en torno a la producción inmobiliaria y el despojo territorial, proyecto respaldado por el Sistema Nacional de Creadores de Arte (2023). En 2022 participó en la Residencia para Artistas de Casa Wabi y desde 2020, colabora en COOPIA, un espacio de experimentación cooperativa enfocado en pedagogías y transformaciones territoriales. Obtuvo la beca de Jóvenes Creadores del FONCA en 2018, y posteriormente publicó el libro <em>Arquitectura Indisciplinada</em> (2021). Al inicio de su carrera, trabajó en el estudio de Frida Escobedo y fue asistente curatorial para la Trienal de Arquitectura de Lisboa en 2013. Es Maestra en Estudios Urbanos por la Universidad Nacional Autónoma de México (2015) y Arquitecta por la Universidad Iberoamericana (2011).</p>
         </div>
     </div>
 
-    <!-- Script del Carrusel y Desplegables -->
     <script>
         let slideIndex = 1;
         showSlides(slideIndex);
@@ -210,39 +197,46 @@
             for (i = 0; i < slides.length; i++) {
                 slides[i].style.display = "none";  
             }
-            slides[slideIndex-1].style.display = "block";  
+            if (slides.length > 0) {
+                slides[slideIndex-1].style.display = "block";  
+            }
         }
 
         function toggleSection(sectionId) {
             let target = document.getElementById(sectionId);
             let carousel = document.getElementById("main-carousel");
             let menu = document.getElementById("navigation-menu");
+            let allSections = document.getElementsByClassName("content-section");
             
-            // Oculta el carrusel y el menú inferior por completo
+            // Oculta todas las secciones de texto abiertas primero
+            for (let i = 0; i < allSections.length; i++) {
+                allSections[i].style.display = "none";
+            }
+            
+            // Oculta el carrusel y menú de abajo para una vista limpia
             carousel.style.display = "none";
             menu.style.display = "none";
             
-            // Muestra la sección seleccionada
+            // Muestra el texto seleccionado y posiciona la pantalla arriba
             target.style.display = "block";
             window.scrollTo({ top: 0, behavior: 'smooth' });
         }
 
-        // Función para regresar al inicio (ngalvez.mx)
         function resetToHome() {
             let allSections = document.getElementsByClassName("content-section");
             let carousel = document.getElementById("main-carousel");
             let menu = document.getElementById("navigation-menu");
             
-            // Oculta los bloques de texto
+            // Oculta bloques de texto activos
             for (let i = 0; i < allSections.length; i++) {
                 allSections[i].style.display = "none";
             }
             
-            // Vuelve a mostrar el carrusel y los links inferiores
+            // Restablece visualmente la interfaz inicial
             carousel.style.display = "block";
             menu.style.display = "flex";
             
-            // Resetea el carrusel a la primera imagen
+            // Regresa a la primera diapositiva
             slideIndex = 1;
             showSlides(slideIndex);
             
